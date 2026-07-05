@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasurer Recorder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h2>EZEKIEL'S TREASURER RECORDER</h2>
+
+  <!-- ADD SECTION -->
+  <div id="add-section" class="page">
+    <h3>ADD COLLECTION CATEGORY</h3>
+    <div class="row">
+      <input type="text" id="new-category" placeholder="e.g. Newsette Fee">
+      <input type="number" id="new-category-due" placeholder="Default Amount Due" step="0.01">
+    </div>
+    <button class="full-btn" onclick="addCategory()">ADD COLLECTION</button>
+
+    <hr class="section-divider">
+
+    <h3>RECORD A PAYMENT</h3>
+    <div class="row">
+      <div class="custom-dropdown">
+        <input type="text" id="category-search" placeholder="Search or Select Collection..." onkeyup="filterCategories()" onclick="filterCategories()">
+        <div id="category-list-dropdown" class="dropdown-content"></div>
+      </div>
+      <input type="hidden" id="category-select">
+    </div>
+
+    <div class="row">
+      <div class="custom-dropdown">
+        <input type="text" id="student-search" placeholder="Search or Select Student..." onkeyup="filterStudentPicker()" onclick="filterStudentPicker()">
+        <div id="student-list-dropdown" class="dropdown-content"></div>
+      </div>
+      <input type="hidden" id="student-select">
+    </div>
+
+    <div class="row">
+      <input type="number" id="due-override" placeholder="Override Due (optional)" step="0.01">
+      <input type="number" id="amount-paying" placeholder="Amount Paying Now" step="0.01">
+    </div>
+    <button class="full-btn" onclick="recordPayment()">RECORD PAYMENT</button>
+    <p class="note">Tip: leave "Override Due" blank to use the collection's default fee. Go to STUDENTS tab to add names permanently first.</p>
+  </div>
+
+  <!-- STUDENTS (DATABASE) SECTION -->
+  <div id="database-section" class="page hidden">
+    <h3>ADD STUDENT (PERMANENT)</h3>
+    <div class="row">
+      <input type="text" id="new-student-name" placeholder="e.g. Angel Calibuso">
+      <button onclick="addStudent()">ADD</button>
+    </div>
+
+    <hr class="section-divider">
+
+    <h3>STUDENT DATABASE</h3>
+    <div class="row">
+      <input type="text" id="search-students-db" placeholder="Search students..." oninput="renderStudents()">
+    </div>
+    <p class="note" id="student-count">0 students in the database</p>
+    <div id="student-db-list"></div>
+  </div>
+
+  <!-- RECORDS SECTION -->
+  <div id="inventory-section" class="page hidden">
+    <div id="category-view">
+      <h3>COLLECTIONS A-Z</h3>
+      <div class="inventory-wrapper">
+        <div id="category-list" class="category-scroll"></div>
+        <div id="alpha-index" class="alpha-index"></div>
+      </div>
+    </div>
+
+    <div id="item-view" class="hidden">
+      <div class="item-header">
+        <button onclick="backToCategories()">← BACK</button>
+        <h3 id="item-view-title">COLLECTION NAME</h3>
+        <div></div>
+      </div>
+      <div class="item-toolbar">
+        <button onclick="addAllStudents()">+ ADD ALL STUDENTS</button>
+        <button onclick="exportCategoryCSV()">EXPORT CSV</button>
+      </div>
+      <input type="text" id="item-search" placeholder="Search student in this collection..." oninput="renderItemList()" style="margin-bottom:15px;">
+      <div id="item-summary" class="item-summary"></div>
+      <div class="inside-box-full">
+        <p class="note">Tap a student to add a payment or edit</p>
+        <div id="item-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY SECTION -->
+  <div id="summary-section" class="page hidden">
+    <h3>OVERVIEW</h3>
+    <div id="summary-cards" class="summary-grid"></div>
+
+    <h3>BREAKDOWN BY COLLECTION</h3>
+    <div id="summary-breakdown"></div>
+
+    <hr class="section-divider">
+
+    <h3>BACKUP &amp; RESTORE</h3>
+    <p class="note">Your data lives only in this browser. Back it up regularly so you never lose records.</p>
+    <button class="full-btn" onclick="exportBackup()">EXPORT BACKUP (JSON)</button>
+    <label class="file-label">
+      IMPORT BACKUP
+      <input type="file" accept="application/json" onchange="importBackup(event)" style="display:none;">
+    </label>
+    <button class="full-btn danger-btn" onclick="resetAllData()">RESET ALL DATA</button>
+  </div>
+
+</div>
+
+<nav class="nav-menu">
+  <button class="nav-item active" id="nav-add" onclick="switchTab('add-section', this)">
+    <span>➕</span>ADD
+  </button>
+  <button class="nav-item" id="nav-students" onclick="switchTab('database-section', this)">
+    <span>🎓</span>STUDENTS
+  </button>
+  <button class="nav-item" id="nav-inventory" onclick="switchTab('inventory-section', this)">
+    <span>📦</span>RECORDS
+  </button>
+  <button class="nav-item" id="nav-summary" onclick="switchTab('summary-section', this)">
+    <span>📊</span>SUMMARY
+  </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
